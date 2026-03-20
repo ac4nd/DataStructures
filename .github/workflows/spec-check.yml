@@ -1,0 +1,19 @@
+# .github/workflows/spec-check.yml
+name: Spec Compliance Check
+
+on: [push, pull_request]
+
+jobs:
+  spec-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run spec lint
+        run: python tools/spec-lint.py
+      - name: Generate compliance report
+        run: node tools/spec-report.js --output report.json
+      - name: Upload report
+        uses: actions/upload-artifact@v3
+        with:
+          name: compliance-report
+          path: report.json
